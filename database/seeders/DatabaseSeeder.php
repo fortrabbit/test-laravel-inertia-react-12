@@ -14,7 +14,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory()->create([
+            'name' => 'Fortrabbit test',
+            'email' => 'test@fortrabbit.com',
+            'password' => Hash::make('password'),
+        ]);
 
         User::firstOrCreate(
             ['email' => 'test@example.com'],
